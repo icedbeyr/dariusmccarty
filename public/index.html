@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ff3b3b">
   <title>darius mccarty</title>
-  <link rel="stylesheet" href="styles.css?v=rainbow-3">
+  <link rel="stylesheet" href="styles.css?v=full-height-feeds">
 </head>
 <body>
 
@@ -56,6 +56,13 @@
     const mode = document.getElementById("censored");
     const menus = document.querySelectorAll(".community");
     const audio = document.getElementById("honk");
+    const hero = document.querySelector(".hero");
+    const dock = document.querySelector(".dock");
+    // The hero fills the space between the header divider and the dropdown buttons.
+    new ResizeObserver(() => {
+      dock.style.setProperty("--feed-space", hero.getBoundingClientRect().height + "px");
+    }).observe(hero);
+
     let generation = 0;
     function readMode() {
       try { mode.checked = localStorage.getItem("dm-censored") !== "off"; }
