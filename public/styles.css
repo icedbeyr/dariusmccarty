@@ -96,15 +96,18 @@ button, summary, .filter-switch { cursor: pointer; }
 .chevron { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(225deg); margin: 3px 0 0 4px; }
 .community[open] .chevron { transform: rotate(45deg); margin-top: -3px; }
 .drawer {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--feed-space) - 10px);
   position: absolute; z-index: 5; bottom: calc(100% + 10px); width: min(400px, calc(100vw - 2 * clamp(16px, 4vw, 72px)));
   padding: 14px; background: #fbfcff; color: #18234e; border-radius: 22px;
   box-shadow: 0 16px 60px #10185650;
 }
 #comments-menu .drawer { left: 0; }
 #pictures-menu .drawer { right: 0; }
-.drawer .panel-list { max-height: min(45svh, 370px); padding: 5px 8px; }
+.drawer .panel-list { min-height: 0; overscroll-behavior: contain; padding: 5px 8px; }
 .drawer .panel-list li { border-color: #dce1ee; }
-.feed-action { width: 100%; margin-top: 8px; background: #3044c9; color: white; }
+.feed-action { flex: none; width: 100%; margin-top: 8px; background: #3044c9; color: white; }
 .btn:hover, .community summary:hover { background: #e9edff; }
 .form-brand { position: absolute; top: 20px; left: max(20px, 4vw); }
 body.form-page { display: grid; place-items: center; padding-top: 80px; position: relative; }
