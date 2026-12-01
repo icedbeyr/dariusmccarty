@@ -19,8 +19,20 @@
   let previousTap = -Infinity;
   let finished = false;
 
-  function hasWon(mark) {
-    return winningLines.some((line) => line.every((index) => squares[index] === mark));
+  function getWinningLine(mark) {
+    return winningLines.find((line) => line.every((index) => squares[index] === mark));
+  }
+
+  function showWinningLine([first, middle, last]) {
+    const column = (index) => index % 3;
+    const row = (index) => Math.floor(index / 3);
+    const dx = column(last) - column(first);
+    const dy = row(last) - row(first);
+
+    board.style.setProperty("--win-x", `${(column(middle) + 0.5) * 100 / 3}%`);
+    board.style.setProperty("--win-y", `${(row(middle) + 0.5) * 100 / 3}%`);
+    board.style.setProperty("--win-angle", `${Math.atan2(dy, dx)}rad`);
+    board.style.setProperty("--win-length", `${Math.hypot(dx, dy) * 40}%`);
   }
 
   function render() {
@@ -42,6 +54,7 @@
     window.setTimeout(() => {
       const restoreFocus = game.contains(document.activeElement);
       game.hidden = true;
+      board.style.removeProperty("--win-length");
       forehead.setAttribute("aria-expanded", "false");
       if (restoreFocus) forehead.focus();
     }, 2000);
@@ -57,7 +70,11 @@
     if (game.hidden || finished || squares[index]) return;
 
     squares[index] = "X";
-    if (hasWon("X")) return finish("You win!");
+    const winningLine = getWinningLine("X");
+    if (winningLine) {
+      showWinningLine(winningLine);
+      return finish("You win!");
+    }
 
     const emptySquares = squares.flatMap((mark, square) => mark ? [] : [square]);
     if (!emptySquares.length) return finish("It’s a draw.");
@@ -66,7 +83,7 @@
       ?? findWinningMove(emptySquares, "X")
       ?? emptySquares[Math.floor(Math.random() * emptySquares.length)];
     squares[reply] = "O";
-    if (hasWon("O")) return finish("Computer wins.");
+    if (getWinningLine("O")) return finish("Computer wins.");
     render();
   }
 
