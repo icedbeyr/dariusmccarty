@@ -20,23 +20,28 @@
 }
 
 .forehead-game-board {
+  --x-color: #1e70ff;
+  --o-color: #e51f36;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   filter: drop-shadow(0 1px 2px #18234e);
 }
 
-.forehead-game-board::after {
+.forehead-game-board[data-winner="X"] { --win-color: var(--x-color); }
+.forehead-game-board[data-winner="O"] { --win-color: var(--o-color); }
+
+.forehead-game-board[data-winner]::after {
   content: "";
   position: absolute;
   z-index: 1;
-  left: var(--win-x, 50%);
-  top: var(--win-y, 50%);
-  width: var(--win-length, 0);
+  left: var(--win-x);
+  top: var(--win-y);
+  width: var(--win-length);
   height: 4px;
   border-radius: 99px;
-  background: #ffec78;
-  transform: translate(-50%, -50%) rotate(var(--win-angle, 0deg));
+  background: var(--win-color);
+  transform: translate(-50%, -50%) rotate(var(--win-angle));
   pointer-events: none;
 }
 
@@ -55,8 +60,8 @@
 
 .forehead-game-board button:not(:nth-child(3n + 1)) { border-left: 2px solid #fff; }
 .forehead-game-board button:nth-child(n + 4) { border-top: 2px solid #fff; }
-.forehead-game-board button[data-mark="X"] { color: #1e70ff; }
-.forehead-game-board button[data-mark="O"] { color: #e51f36; }
+.forehead-game-board button[data-mark="X"] { color: var(--x-color); }
+.forehead-game-board button[data-mark="O"] { color: var(--o-color); }
 .forehead-game-board button[aria-disabled="true"] { cursor: default; }
 .forehead-game-board button:focus-visible { outline-offset: -4px; }
 

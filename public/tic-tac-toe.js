@@ -33,6 +33,7 @@
     board.style.setProperty("--win-y", `${(row(middle) + 0.5) * 100 / 3}%`);
     board.style.setProperty("--win-angle", `${Math.atan2(dy, dx)}rad`);
     board.style.setProperty("--win-length", `${Math.hypot(dx, dy) * 40}%`);
+    board.dataset.winner = squares[middle];
   }
 
   function render() {
@@ -47,14 +48,15 @@
     });
   }
 
-  function finish(message) {
+  function finish(message, winningLine) {
     finished = true;
     render();
+    if (winningLine) showWinningLine(winningLine);
     status.textContent = message;
     window.setTimeout(() => {
       const restoreFocus = game.contains(document.activeElement);
       game.hidden = true;
-      board.style.removeProperty("--win-length");
+      delete board.dataset.winner;
       forehead.setAttribute("aria-expanded", "false");
       if (restoreFocus) forehead.focus();
     }, 2000);
@@ -70,11 +72,8 @@
     if (game.hidden || finished || squares[index]) return;
 
     squares[index] = "X";
-    const winningLine = getWinningLine("X");
-    if (winningLine) {
-      showWinningLine(winningLine);
-      return finish("You win!");
-    }
+    const playerWin = getWinningLine("X");
+    if (playerWin) return finish("You win!", playerWin);
 
     const emptySquares = squares.flatMap((mark, square) => mark ? [] : [square]);
     if (!emptySquares.length) return finish("It’s a draw.");
@@ -83,7 +82,8 @@
       ?? findWinningMove(emptySquares, "X")
       ?? emptySquares[Math.floor(Math.random() * emptySquares.length)];
     squares[reply] = "O";
-    if (getWinningLine("O")) return finish("Computer wins.");
+    const computerWin = getWinningLine("O");
+    if (computerWin) return finish("Computer wins.", computerWin);
     render();
   }
 
