@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#ff3b3b">
   <title>darius mccarty</title>
   <link rel="stylesheet" href="styles.css?v=full-height-feeds">
+  <link rel="stylesheet" href="tic-tac-toe.css">
+  <script src="tic-tac-toe.js" defer></script>
 </head>
 <body>
 
@@ -17,6 +19,11 @@
     <h1 class="back-title"><span>DARIUS</span><span>MCCARTY</span></h1>
     <div class="portrait-wrap">
       <img class="portrait" src="assets/portrait.png" width="571" height="640" alt="Darius McCarty">
+      <button class="forehead-trigger" id="forehead" type="button" aria-label="Play tic-tac-toe" aria-controls="tic-tac-toe" aria-expanded="false" hidden></button>
+      <section class="forehead-game" id="tic-tac-toe" aria-label="Tic-tac-toe" hidden>
+        <div class="forehead-game-board"></div>
+        <p class="forehead-game-status" role="status"></p>
+      </section>
       <button class="nose" id="nose" aria-label="Honk Darius’s nose" type="button"></button>
       <audio id="honk" src="assets/nose.mp3" preload="auto"></audio>
     </div>
