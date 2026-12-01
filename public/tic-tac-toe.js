@@ -29,6 +29,7 @@
       const row = Math.floor(index / 3) + 1;
       const column = index % 3 + 1;
       button.textContent = mark;
+      button.dataset.mark = mark;
       button.setAttribute("aria-label", `Row ${row}, column ${column}: ${mark || "empty"}`);
       button.setAttribute("aria-disabled", String(finished || Boolean(mark)));
     });

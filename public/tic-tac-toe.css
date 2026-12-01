@@ -38,8 +38,10 @@
   touch-action: manipulation;
 }
 
-.forehead-game-board button:not(:nth-child(3n + 1)) { border-left: 2px solid currentColor; }
-.forehead-game-board button:nth-child(n + 4) { border-top: 2px solid currentColor; }
+.forehead-game-board button:not(:nth-child(3n + 1)) { border-left: 2px solid #fff; }
+.forehead-game-board button:nth-child(n + 4) { border-top: 2px solid #fff; }
+.forehead-game-board button[data-mark="X"] { color: #1e70ff; }
+.forehead-game-board button[data-mark="O"] { color: #e51f36; }
 .forehead-game-board button[aria-disabled="true"] { cursor: default; }
 .forehead-game-board button:focus-visible { outline-offset: -4px; }
 
