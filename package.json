@@ -2,8 +2,11 @@
   "name": "darius-mccarty-site",
   "version": "1.0.0",
   "private": true,
-  "description": "darius mccarty site with comments and image uploads, stored in Netlify Blobs",
+  "description": "Darius McCarty's site with comments, image uploads and moderation",
+  "engines": { "node": "24.x" },
+  "scripts": { "migrate:blobs": "node --env-file-if-exists=.env.migration scripts/migrate-netlify-blobs.mjs" },
   "dependencies": {
-    "@netlify/blobs": "^8.2.0"
+    "@netlify/blobs": "^11.1.12",
+    "@vercel/blob": "^2.9.0"
   }
 }
