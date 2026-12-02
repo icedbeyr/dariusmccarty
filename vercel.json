@@ -5,7 +5,8 @@
   "rewrites": [
     { "source": "/comments", "destination": "/comments.html" },
     { "source": "/pictures", "destination": "/pictures.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/store", "destination": "/store.html" }
   ],
   "redirects": [
     { "source": "/upload", "destination": "/pictures", "statusCode": 301 },
