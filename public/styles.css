@@ -15,7 +15,7 @@ body {
   font-weight: 400;
   isolation: isolate;
 }
-body:not(.form-page) { display: grid; grid-template-rows: auto 1fr auto; }
+body:not(.form-page) { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); }
 body::before {
   content: "";
   position: fixed;
@@ -49,6 +49,14 @@ body::before {
 button, input, textarea { font: inherit; }
 button, summary, .filter-switch { cursor: pointer; }
 :focus-visible { outline: 3px solid #ffec78; outline-offset: 4px; }
+.outage-banner {
+  margin: 0;
+  padding: 10px 16px;
+  background: #fff1bb;
+  color: #30250c;
+  font-weight: 650;
+  text-align: center;
+}
 .mast {
   display: flex;
   align-items: center;
