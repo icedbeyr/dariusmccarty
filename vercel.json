@@ -2,8 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/comments", "destination": "/comments.html" },
+    { "source": "/pictures", "destination": "/pictures.html" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ],
   "redirects": [
-    { "source": "/upload", "destination": "/pictures.html", "statusCode": 301 },
-    { "source": "/upload.html", "destination": "/pictures.html", "statusCode": 301 }
+    { "source": "/upload", "destination": "/pictures", "statusCode": 301 },
+    { "source": "/upload.html", "destination": "/pictures", "statusCode": 301 }
   ]
 }

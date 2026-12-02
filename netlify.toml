@@ -2,6 +2,21 @@
   publish = "public"
   functions = "netlify/functions"
 
+[[redirects]]
+  from = "/comments"
+  to = "/comments.html"
+  status = 200
+
+[[redirects]]
+  from = "/pictures"
+  to = "/pictures.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
 # The old Upload page now lives at /pictures
 [[redirects]]
   from = "/upload"
