@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/upload", "destination": "/pictures.html", "statusCode": 301 },
+    { "source": "/upload.html", "destination": "/pictures.html", "statusCode": 301 }
+  ]
+}
