@@ -98,8 +98,9 @@ button, summary, .filter-switch { cursor: pointer; }
 .drawer {
   display: flex;
   flex-direction: column;
-  height: calc(var(--feed-space) - 10px);
-  position: absolute; z-index: 5; bottom: calc(100% + 10px); width: min(400px, calc(100vw - 2 * clamp(16px, 4vw, 72px)));
+  --drawer-button-gap: 10px;
+  height: calc(var(--feed-space) - var(--drawer-button-gap) - 10px);
+  position: absolute; z-index: 5; bottom: calc(100% + var(--drawer-button-gap)); width: min(400px, calc(100vw - 2 * clamp(16px, 4vw, 72px)));
   padding: 14px; background: #fbfcff; color: #18234e; border-radius: 22px;
   box-shadow: 0 16px 60px #10185650;
 }
