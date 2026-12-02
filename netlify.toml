@@ -17,6 +17,11 @@
   to = "/admin.html"
   status = 200
 
+[[redirects]]
+  from = "/store"
+  to = "/store.html"
+  status = 200
+
 # The old Upload page now lives at /pictures
 [[redirects]]
   from = "/upload"
