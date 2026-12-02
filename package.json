@@ -3,9 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "description": "Darius McCarty's site with comments, image uploads and moderation",
-  "engines": { "node": "24.x" },
-  "scripts": { "migrate:blobs": "node --env-file-if-exists=.env.migration scripts/migrate-netlify-blobs.mjs" },
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "migrate:blobs": "node --env-file-if-exists=.env.migration scripts/migrate-netlify-blobs.mjs",
+    "migrate:r2": "node --env-file-if-exists=.env.migration scripts/migrate-r2.mjs"
+  },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
     "@netlify/blobs": "^11.1.12",
     "@vercel/blob": "^2.9.0"
   }
