@@ -1,5 +1,29 @@
 # Darius McCarty site
 
+## Switch Vercel storage to Cloudflare R2
+
+The Vercel functions can use the private `dariusmccarty-media` bucket. Start by saving these values in the Vercel project and in your local, gitignored `.env.migration` file. The endpoint is the **S3 API** URL from the bucket dashboard.
+
+```dotenv
+R2_BUCKET=dariusmccarty-media
+R2_ENDPOINT=https://your-account-id.r2.cloudflarestorage.com
+R2_ACCESS_KEY_ID=your-bucket-scoped-access-key-id
+R2_SECRET_ACCESS_KEY=your-bucket-scoped-secret
+```
+
+Leave `APP_BLOB_PROVIDER` unset in Vercel Production during the copy. Pause writes to the source. Keep `BLOB_READ_WRITE_TOKEN` in the local file so the migration can read the current Vercel store.
+
+```powershell
+npm ci
+npm run migrate:r2 -- --source=vercel --plan
+npm run migrate:r2 -- --source=vercel --copy
+npm run migrate:r2 -- --source=vercel --verify
+```
+
+If Vercel Blob is still blocked, the Netlify backup can be copied with `--source=netlify` and the existing `NETLIFY_SITE_ID` and `NETLIFY_AUTH_TOKEN`. That backup may omit newer submissions or moderation changes. Reconcile those differences before enabling writes in R2. The script rejects mismatched or extra objects and never deletes or overwrites existing records. Use one source for the copy and verification.
+
+After verification, set `APP_BLOB_PROVIDER=r2` and `APP_READ_ONLY=1` on the Vercel deployment you want to test. Deploy again and check the feeds, a picture, and admin sign-in. Then remove `APP_READ_ONLY`, redeploy, and test a comment and picture upload. Keep the previous store as a backup. Netlify continues to use Netlify Blobs.
+
 The static site is in `public/`. Netlify and Vercel expose the same `/api/` URLs for comments, pictures, and the admin panel. Each host uses its own storage. Select **Other** as the Vercel framework preset and use the repository root. The checked-in `vercel.json` serves `public/`, discovers the Node functions in `api/`, and preserves both old upload redirects.
 
 ## Prepare Vercel
