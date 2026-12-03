@@ -14,5 +14,10 @@
     "@aws-sdk/client-s3": "^3.1184.0",
     "@netlify/blobs": "^11.1.12",
     "@vercel/blob": "^2.9.0"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "4.6.6"
+    }
   }
 }
