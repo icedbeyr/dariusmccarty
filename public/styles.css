@@ -49,14 +49,6 @@ body::before {
 button, input, textarea { font: inherit; }
 button, summary, .filter-switch { cursor: pointer; }
 :focus-visible { outline: 3px solid #ffec78; outline-offset: 4px; }
-.outage-banner {
-  margin: 0;
-  padding: 10px 16px;
-  background: #fff1bb;
-  color: #30250c;
-  font-weight: 650;
-  text-align: center;
-}
 .mast {
   display: flex;
   align-items: center;
