@@ -1,26 +1,58 @@
 [
   {
-    "published": false,
-    "name": "",
-    "priceCents": 0,
-    "description": "",
-    "image": "",
-    "imageAlt": ""
+    "published": true,
+    "name": "Darius Shirt",
+    "priceCents": 3000,
+    "description": "mmm darius mccarty",
+    "image": "/assets/merch/shirt.png",
+    "imageAlt": "Bone-white shirt with the Darius McCarty portrait printed on the front"
   },
   {
-    "published": false,
-    "name": "",
-    "priceCents": 0,
-    "description": "",
-    "image": "",
-    "imageAlt": ""
+    "published": true,
+    "name": "Darius Hoodie",
+    "priceCents": 5000,
+    "description": "mmmm darius",
+    "image": "/assets/merch/hoodie.png",
+    "imageAlt": "Black pullover hoodie with a Darius McCarty portrait print"
   },
   {
-    "published": false,
-    "name": "",
-    "priceCents": 0,
-    "description": "",
-    "image": "",
-    "imageAlt": ""
+    "published": true,
+    "name": "Darius Mug",
+    "priceCents": 1500,
+    "description": "mmmm darius",
+    "image": "/assets/merch/mug.png",
+    "imageAlt": "Ivory ceramic mug with the Darius McCarty portrait printed on the front"
+  },
+  {
+    "published": true,
+    "name": "Darius Tote Bag",
+    "priceCents": 2000,
+    "description": "mmmm darius",
+    "image": "/assets/merch/tote-bag.png",
+    "imageAlt": "Natural canvas tote bag printed with the Darius McCarty portrait"
+  },
+  {
+    "published": true,
+    "name": "Darius Hat",
+    "priceCents": 1500,
+    "description": "mmmm darius",
+    "image": "/assets/merch/hat.png",
+    "imageAlt": "Black baseball cap with a cream Darius McCarty portrait patch"
+  },
+  {
+    "published": true,
+    "name": "Darius Sticker",
+    "priceCents": 500,
+    "description": "mmmm darius",
+    "image": "/assets/merch/sticker.png",
+    "imageAlt": "Die-cut Darius McCarty portrait sticker with a white border"
+  },
+  {
+    "published": true,
+    "name": "Darius Pin",
+    "priceCents": 500,
+    "description": "mmmm darius",
+    "image": "/assets/merch/pin.png",
+    "imageAlt": "Round silver-rimmed button pin featuring the Darius McCarty portrait"
   }
 ]
