@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ff3b3b">
   <title>darius mccarty</title>
-  <link rel="stylesheet" href="styles.css?v=home-layout">
+  <link rel="stylesheet" href="styles.css?v=mouth-reaction">
   <link rel="stylesheet" href="tic-tac-toe.css">
   <script src="tic-tac-toe.js" defer></script>
 </head>
@@ -17,8 +17,9 @@
   </header>
   <main class="hero">
     <h1 class="back-title"><span>DARIUS</span><span>MCCARTY</span></h1>
-    <div class="portrait-wrap">
+    <div class="portrait-wrap" id="portrait-wrap">
       <img class="portrait" src="assets/portrait.png" width="571" height="640" alt="Darius McCarty">
+      <img class="portrait portrait-reaction" src="assets/portrait-reaction.png" width="571" height="640" alt="">
       <button class="forehead-trigger" id="forehead" type="button" aria-label="Play tic-tac-toe" aria-controls="tic-tac-toe" aria-expanded="false" hidden></button>
       <section class="forehead-game" id="tic-tac-toe" aria-label="Tic-tac-toe" hidden>
         <div class="forehead-game-board"></div>
@@ -26,6 +27,8 @@
       </section>
       <button class="nose" id="nose" aria-label="Honk Darius’s nose" type="button"></button>
       <audio id="honk" src="assets/nose.mp3" preload="auto"></audio>
+      <button class="mouth" id="mouth" aria-label="Play Darius’s silly face and fart sound" type="button"></button>
+      <audio id="fart" src="assets/fard.mp3" preload="auto"></audio>
     </div>
   </main>
   <div class="dock">
@@ -111,6 +114,35 @@
     document.getElementById("nose").addEventListener("click", () => {
       audio.currentTime = 0;
       audio.play().catch(() => {});
+    });
+
+    const portraitWrap = document.getElementById("portrait-wrap");
+    const reactionPortrait = portraitWrap.querySelector(".portrait-reaction");
+    const fart = document.getElementById("fart");
+    let previousMouthTap = -Infinity;
+    let reactionTimeout;
+
+    reactionPortrait.addEventListener("load", () => {
+      if (reactionTimeout !== undefined) portraitWrap.classList.add("is-reacting");
+    });
+
+    document.getElementById("mouth").addEventListener("click", (event) => {
+      // Pointer users double-click or double-tap. Keyboard activation needs one press.
+      if (event.detail > 0 && event.timeStamp - previousMouthTap > 450) {
+        previousMouthTap = event.timeStamp;
+        return;
+      }
+
+      previousMouthTap = -Infinity;
+      if (reactionPortrait.naturalWidth) portraitWrap.classList.add("is-reacting");
+      fart.currentTime = 0;
+      fart.play().catch(() => {});
+      clearTimeout(reactionTimeout);
+      reactionTimeout = setTimeout(() => {
+        reactionTimeout = undefined;
+        portraitWrap.classList.remove("is-reacting");
+        fart.pause();
+      }, 2000);
     });
 
     function timeAgo(iso) {

@@ -84,6 +84,11 @@ button, summary, .filter-switch { cursor: pointer; }
 .portrait { display: block; width: 100%; height: auto; filter: drop-shadow(5px 14px 10px #07136c48); }
 .nose { position: absolute; left: 28%; top: 68%; width: 24%; height: 12%; border: 0; border-radius: 50%; background: transparent; }
 .nose:active { background: #fff2; }
+.mouth { position: absolute; left: 28%; top: 81%; width: 32%; height: 12%; border: 0; border-radius: 50%; background: transparent; touch-action: manipulation; }
+.mouth:active { background: #fff2; }
+.portrait-reaction { position: absolute; inset: 0; height: 100%; visibility: hidden; pointer-events: none; }
+.is-reacting > .portrait { visibility: hidden; }
+.is-reacting > .portrait-reaction { visibility: visible; }
 .dock { position: relative; display: flex; justify-content: space-between; padding: 0 clamp(16px, 4vw, 72px) max(28px, env(safe-area-inset-bottom)); }
 .community { position: relative; }
 .community summary, .feed-action, .btn {
