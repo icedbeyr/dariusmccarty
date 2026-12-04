@@ -1,5 +1,11 @@
 # Darius McCarty site
 
+## Edit the store catalog
+
+Open `public/store-items.json` and edit one of the three draft entries. Fill in the name, price in US cents, description, and optional photo. For example, a $25 item uses `"priceCents": 2500`. Put product photos in `public/assets/` and use a path such as `"/assets/shirt.jpg"` for `image`. Add a short photo description in `imageAlt`. Set `published` to `true` when the item is ready to show. Copy a draft entry to add more products.
+
+Store payments go to `$lloggman` through a Cash App link or QR code. The store displays listings and payment instructions. Orders and any shipping details are handled separately.
+
 ## Switch Vercel storage to Cloudflare R2
 
 The Vercel functions can use the private `dariusmccarty-media` bucket. Start by saving these values in the Vercel project and in your local, gitignored `.env.migration` file. The endpoint is the **S3 API** URL from the bucket dashboard.

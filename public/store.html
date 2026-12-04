@@ -3,14 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ff3b3b">
-  <title>Store · darius mccarty</title>
-  <link rel="stylesheet" href="/styles.css?v=rainbow-3">
+  <meta name="theme-color" content="#1b1725">
+  <meta name="description" content="The official Darius McCarty store. Browse merchandise and find Cash App payment details.">
+  <title>Darius McCarty Store</title>
+  <link rel="stylesheet" href="/store.css">
+  <script src="/store.js" defer></script>
 </head>
-<body class="form-page">
-  <main class="card">
-    <h1>Store coming soon</h1>
-    <a class="back" href="/">Back to home</a>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/store">Darius McCarty <span>Store</span></a>
+      <nav aria-label="Store navigation">
+        <a href="#shop">Shop</a>
+        <a href="#payment">Payment</a>
+        <a href="/">Back to site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="store-hero" aria-labelledby="store-title">
+      <div class="hero-copy">
+        <h1 id="store-title">Darius McCarty<br>Store</h1>
+        <a class="button button-light" href="#shop">Browse the shop</a>
+      </div>
+      <img src="/assets/portrait.png" width="571" height="640" alt="Darius McCarty">
+    </section>
+
+    <section class="catalog" id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Shop</h2>
+      <p class="catalog-status" id="catalog-status" role="status">Items coming soon.</p>
+      <ul class="product-grid" id="products" hidden></ul>
+    </section>
+
+    <section class="payment" id="payment" aria-labelledby="payment-title">
+      <div>
+        <h2 id="payment-title">Pay with Cash App</h2>
+        <p>Confirm that your item is available and check the total before sending payment. Include your name and the item in the payment note.</p>
+        <a class="button button-cash" href="https://cash.app/$lloggman" target="_blank" rel="noopener noreferrer">Open Cash App</a>
+      </div>
+      <figure class="payment-code">
+        <img src="/assets/cash-app-qr.png" width="360" height="360" alt="Scan to open $lloggman in Cash App">
+        <figcaption>$lloggman</figcaption>
+      </figure>
+    </section>
   </main>
+
+  <template id="product-template">
+    <li class="product">
+      <div class="product-media">
+        <img loading="lazy" alt="" hidden>
+        <span>Photo coming soon</span>
+      </div>
+      <div class="product-details">
+        <div class="product-heading">
+          <h3></h3>
+          <span class="product-price"></span>
+        </div>
+        <p class="product-description"></p>
+        <a href="#payment">Payment details</a>
+      </div>
+    </li>
+  </template>
 </body>
 </html>
